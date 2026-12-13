@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UDAY BEAUTY — Салон красоты в Жулебино</title>
+  <style>
+    :root {
+      --bg-main: #FAF6F4;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F2E7E3;
+      --bg-dark: #262022;
+      --text-main: #262022;
+      --text-muted: #6B5E62;
+      --accent: #A87C6A;
+      --accent-hover: #8F6554;
+      --border: rgba(38, 32, 34, 0.12);
+      --error: #C84B4B;
+      --shadow: 0 12px 32px rgba(38, 32, 34, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    /* Первый экран */
+    .hero {
+      padding: 40px 0 32px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #F5EAE6 0%, #EAD7D1 100%);
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      border: 1px solid rgba(168, 124, 106, 0.2);
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        padding: 54px 48px;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--accent-hover);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 680px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Плашки рейтингов */
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .rating-pill {
+      background: rgba(255, 255, 255, 0.86);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s;
+    }
+
+    .rating-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .rating-score {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .rating-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Секции и калькулятор */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .calc-wrap {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 56px;
+    }
+
+    .service-item.selected {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+    }
+
+    .service-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .service-time {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .service-price {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      color: var(--accent-hover);
+    }
+
+    .promo-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .promo-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .calc-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .total-price {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    /* Карточки */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .map-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .map-btns {
+        flex-direction: row;
+      }
+      .map-btns .btn {
+        flex: 1;
+      }
+    }
+
+    /* Встроенное модальное окно онлайн-записи */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(38, 32, 34, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      font-size: 15px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 124, 106, 0.16);
+    }
+
+    /* Профессиональный блок ввода телефона */
+    .phone-group {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .phone-group:focus-within {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 124, 106, 0.16);
+    }
+
+    .phone-group.has-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(200, 75, 75, 0.12);
+    }
+
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px 0 14px;
+      height: 100%;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      border-right: 1px solid var(--border);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .flag-ru {
+      display: inline-flex;
+      flex-direction: column;
+      width: 20px;
+      height: 14px;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .flag-ru i {
+      display: block;
+      height: 33.33%;
+      width: 100%;
+    }
+
+    .phone-group input {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 5px;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .order-preview {
+      background: var(--bg-soft);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 16px 0;
+      display: none;
+    }
+
+    /* Закреплённая панель снизу */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+    }
+
+    .sticky-bar .btn {
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .sticky-bar {
+        display: none;
+      }
+      body {
+        padding-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title serif" id="brandName">UDAY BEAUTY</span>
+        <span class="brand-sub" id="brandDistrict">Жулебино • Салон красоты</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator">Калькулятор услуг</a>
+        <a href="#bonus">Бонус 500 ₽</a>
+        <a href="#contacts">Как добраться</a>
+      </nav>
+      <button type="button" class="btn btn-primary open-booking">Записаться</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="badge" id="heroSlogan">Работаем с любовью и заботой</span>
+        <h1 id="heroTitle">Всё для вашей красоты в одном месте — в 3 минутах от м. Жулебино</h1>
+        <p id="heroSubtitle">Ногтевой сервис, окрашивание и стрижки, архитектура бровей, косметология и массаж. Дарим 500 ₽ новым гостям на первый визит.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary open-booking">Записаться на визит</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline link-yandex">Яндекс Карты</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline link-2gis">2ГИС</a>
+        </div>
+
+        <div class="ratings-grid">
+          <a href="#" target="_blank" rel="noopener" class="rating-pill link-yandex">
+            <div>
+              <strong>Яндекс Карты</strong>
+              <div class="rating-meta" id="yandexReviews">523 оценки • 427 отзывов</div>
+            </div>
+            <div class="rating-score" id="yandexRating">5.0 ★</div>
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="rating-pill link-2gis">
+            <div>
+              <strong>2ГИС</strong>
+              <div class="rating-meta" id="dgisReviews">67 оценок • 162 фото работ</div>
+            </div>
+            <div class="rating-score" id="dgisRating">4.9 ★</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивный калькулятор -->
+    <section id="calculator">
+      <div class="section-head">
+        <h2>Соберите свой визит</h2>
+        <p>Отметьте нужные процедуры, чтобы сразу увидеть стоимость, время и оформить запись</p>
+      </div>
+
+      <div class="calc-wrap">
+        <div class="tabs" id="categoryTabs"></div>
+        <div class="service-list" id="serviceList"></div>
+
+        <label class="promo-toggle">
+          <span>
+            <strong>Я у вас впервые — применить бонус −500 ₽</strong><br>
+            <small style="color: var(--text-muted);">Скидка действует на первый визит от 2 000 ₽</small>
+          </span>
+          <input type="checkbox" id="firstVisitCheck">
+        </label>
+
+        <div class="calc-summary">
+          <div>
+            <div style="font-size: 13px; color: var(--text-muted);" id="selectedSummary">Ничего не выбрано</div>
+            <div class="total-price" id="totalPrice">0 ₽</div>
+          </div>
+          <button type="button" class="btn btn-dark open-booking">Оформить запись</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бонус и витрина -->
+    <section id="bonus">
+      <div class="cards-2">
+        <div class="info-card">
+          <span class="badge" style="background: var(--bg-soft);">Акция салона</span>
+          <h3>Бонус 500 ₽ на знакомство</h3>
+          <p>Попробуйте любимую процедуру у наших мастеров с приветственной выгодой. Также действует система бонусов на второе посещение.</p>
+          <button type="button" class="btn btn-primary open-booking">Записаться с бонусом</button>
+        </div>
+
+        <div class="info-card">
+          <span class="badge" style="background: var(--bg-soft);">Атмосфера UDAY</span>
+          <h3>Украшения ручной работы</h3>
+          <p>На стойке администратора представлена авторская коллекция колец и колье ручной работы — можно примерить во время визита или выбрать в подарок.</p>
+          <button type="button" class="btn btn-outline open-booking">Забронировать визит</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты и две кнопки карт -->
+    <section id="contacts">
+      <div class="info-card">
+        <h2>Ждём вас в гости</h2>
+        <p style="margin-top: 8px; font-size: 16px; color: var(--text-main);" id="addressText">
+          г. Москва, район Выхино-Жулебино, ул. Генерала Кузнецова, д. 11, корп. 1 (м. Жулебино)
+        </p>
+        <p id="hoursText">Ежедневно с 10:00 до 22:00 • Телефон: +7 (968) 776-41-10</p>
+
+        <div class="map-btns">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary link-yandex">Открыть в Яндекс Картах</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-dark link-2gis">Открыть в 2ГИС</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Встроенное окно онлайн-записи -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="serif">Онлайн-запись</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="order-preview" id="modalOrderPreview">
+          Услуги не выбраны — администратор подберёт мастера при звонке
+        </div>
+
+        <div class="field">
+          <label for="clientName">Ваше имя</label>
+          <input type="text" id="clientName" placeholder="Например, Анна" autocomplete="name" required>
+          <div class="field-error" id="nameError">Укажите ваше имя</div>
+        </div>
+
+        <div class="field">
+          <label for="clientPhone">Телефон</label>
+          <div class="phone-group" id="phoneGroup">
+            <span class="phone-prefix" aria-hidden="true">
+              <span class="flag-ru">
+                <i style="background:#FFFFFF"></i>
+                <i style="background:#0039A6"></i>
+                <i style="background:#D52B1E"></i>
+              </span>
+              +7
+            </span>
+            <input type="tel" id="clientPhone" inputmode="numeric" autocomplete="tel-national" placeholder="(999) 000-00-00" maxlength="15" required>
+          </div>
+          <div class="field-error" id="phoneError">Введите 10 цифр номера после +7</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="visitDate">Удобный день</label>
+            <select id="visitDate">
+              <option value="Сегодня">Сегодня</option>
+              <option value="Завтра" selected>Завтра</option>
+              <option value="В выходные">В выходные</option>
+              <option value="На следующей неделе">На следующей неделе</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visitTime">Время</label>
+            <select id="visitTime">
+              <option value="Утро (10:00–13:00)">10:00 – 13:00</option>
+              <option value="День (13:00–17:00)" selected>13:00 – 17:00</option>
+              <option value="Вечер (17:00–21:00)">17:00 – 21:00</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Подтвердить запись</button>
+      </form>
+
+      <div class="success-box" id="bookingSuccess">
+        <h3 class="serif" style="margin-bottom: 8px;">Заявка принята!</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;" id="successDetails"></p>
+        <button type="button" class="btn btn-dark" id="doneModalBtn" style="width: 100%;">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Мобильная нижняя панель -->
+  <div class="sticky-bar">
+    <button type="button" class="btn btn-primary open-booking">Записаться</button>
+    <a href="#" target="_blank" rel="noopener" class="btn btn-outline link-yandex">Яндекс Карты</a>
+    <a href="#" target="_blank" rel="noopener" class="btn btn-outline link-2gis">2ГИС</a>
+  </div>
+
+  <script>
+    const CONFIG = {
+      brandName: "UDAY BEAUTY",
+      brandDistrict: "Жулебино • Салон красоты",
+      heroSlogan: "Работаем с любовью и заботой",
+      heroTitle: "Всё для вашей красоты в одном месте — в 3 минутах от м. Жулебино",
+      heroSubtitle: "Ногтевой сервис, окрашивание и стрижки, архитектура бровей, косметология и массаж. Дарим 500 ₽ новым гостям на первый визит.",
+      address: "г. Москва, район Выхино-Жулебино, ул. Генерала Кузнецова, д. 11, корп. 1 (м. Жулебино)",
+      hours: "Ежедневно с 10:00 до 22:00 • Телефон: +7 (968) 776-41-10",
+      yandexRating: "5.0 ★",
+      yandexReviews: "523 оценки • 427 отзывов",
+      dgisRating: "4.9 ★",
+      dgisReviews: "67 оценок • 162 фото работ",
+      firstVisitBonus: 500,
+      minOrderForBonus: 2000,
+
+      // Ссылки на Яндекс Карты и 2ГИС (собираются через .join("/"))
+      links: {
+        yandexMaps: ["https:/", "yandex.ru", "maps", "org", "uday", "234383238150", ""],
+        dgisMaps: ["https:/", "2gis.ru", "moscow", "firm", "70000001040855343"]
+      },
+
+      categories: [
+        {
+          id: "nails",
+          title: "Ногти и подология",
+          items: [
+            { name: "Маникюр + гель-лак", price: 2600, mins: 90 },
+            { name: "Комплекс: маникюр + педикюр", price: 6500, mins: 150 },
+            { name: "Японский эко-маникюр", price: 2200, mins: 60 },
+            { name: "Мужской маникюр", price: 1600, mins: 50 }
+          ]
+        },
+        {
+          id: "hair",
+          title: "Волосы",
+          items: [
+            { name: "Женская стрижка + укладка", price: 1800, mins: 60 },
+            { name: "Мужская стрижка", price: 1800, mins: 45 },
+            { name: "Сложное окрашивание", price: 7500, mins: 180 },
+            { name: "Полировка и уход для волос", price: 2500, mins: 60 }
+          ]
+        },
+        {
+          id: "brows",
+          title: "Брови и ресницы",
+          items: [
+            { name: "Архитектура и окрашивание бровей", price: 1600, mins: 45 },
+            { name: "Ламинирование бровей", price: 2300, mins: 60 },
+            { name: "Наращивание ресниц (классика / 2D)", price: 3200, mins: 120 },
+            { name: "Перманентный макияж", price: 8000, mins: 120 }
+          ]
+        },
+        {
+          id: "face",
+          title: "Косметология и массаж",
+          items: [
+            { name: "Комбинированная чистка лица", price: 3900, mins: 90 },
+            { name: "Карбокситерапия", price: 3200, mins: 60 },
+            { name: "Лимфодренажный / релакс массаж тела", price: 3500, mins: 60 },
+            { name: "Скульптурный массаж лица", price: 2800, mins: 50 }
+          ]
+        }
+      ]
+    };
+
+    // 1. Инициализация ссылок на Яндекс Карты и 2ГИС
+    function initLinks() {
+      const yandexUrl = CONFIG.links.yandexMaps.join("/");
+      const dgisUrl = CONFIG.links.dgisMaps.join("/");
+
+      document.querySelectorAll(".link-yandex").forEach(function (el) {
+        el.href = yandexUrl;
+      });
+      document.querySelectorAll(".link-2gis").forEach(function (el) {
+        el.href = dgisUrl;
+      });
+    }
+
+    // 2. Подстановка текстов из CONFIG
+    function initTexts() {
+      document.getElementById("brandName").textContent = CONFIG.brandName;
+      document.getElementById("brandDistrict").textContent = CONFIG.brandDistrict;
+      document.getElementById("heroSlogan").textContent = CONFIG.heroSlogan;
+      document.getElementById("heroTitle").textContent = CONFIG.heroTitle;
+      document.getElementById("heroSubtitle").textContent = CONFIG.heroSubtitle;
+      document.getElementById("addressText").textContent = CONFIG.address;
+      document.getElementById("hoursText").textContent = CONFIG.hours;
+      document.getElementById("yandexRating").textContent = CONFIG.yandexRating;
+      document.getElementById("yandexReviews").textContent = CONFIG.yandexReviews;
+      document.getElementById("dgisRating").textContent = CONFIG.dgisRating;
+      document.getElementById("dgisReviews").textContent = CONFIG.dgisReviews;
+    }
+
+    // 3. Калькулятор услуг
+    let activeCatId = CONFIG.categories[0].id;
+    const selectedItems = new Map();
+
+    function getOrderState() {
+      let sum = 0;
+      let mins = 0;
+      const names = [];
+      selectedItems.forEach(function (item) {
+        sum += item.price;
+        mins += item.mins;
+        names.push(item.name);
+      });
+
+      const bonusChecked = document.getElementById("firstVisitCheck").checked;
+      const discount = (bonusChecked && sum >= CONFIG.minOrderForBonus) ? CONFIG.firstVisitBonus : 0;
+      const finalSum = Math.max(0, sum - discount);
+      return { names: names, mins: mins, discount: discount, finalSum: finalSum };
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = "";
+      CONFIG.categories.forEach(function (cat) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (cat.id === activeCatId ? " active" : "");
+        btn.textContent = cat.title;
+        btn.onclick = function () {
+          activeCatId = cat.id;
+          renderTabs();
+          renderServices();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderServices() {
+      const listEl = document.getElementById("serviceList");
+      listEl.innerHTML = "";
+      const category = CONFIG.categories.find(function (c) { return c.id === activeCatId; });
+      if (!category) return;
+
+      category.items.forEach(function (item) {
+        const key = category.id + ":" + item.name;
+        const isSelected = selectedItems.has(key);
+
+        const card = document.createElement("div");
+        card.className = "service-item" + (isSelected ? " selected" : "");
+        card.innerHTML =
+          '<div><div class="service-name">' + item.name + '</div>' +
+          '<div class="service-time">~ ' + item.mins + ' мин</div></div>' +
+          '<div class="service-price">' + item.price.toLocaleString("ru-RU") + ' ₽</div>';
+
+        card.onclick = function () {
+          if (selectedItems.has(key)) {
+            selectedItems.delete(key);
+          } else {
+            selectedItems.set(key, item);
+          }
+          renderServices();
+          updateTotal();
+        };
+        listEl.appendChild(card);
+      });
+    }
+
+    function updateTotal() {
+      const state = getOrderState();
+      const summaryEl = document.getElementById("selectedSummary");
+
+      if (state.names.length === 0) {
+        summaryEl.textContent = "Ничего не выбрано";
+      } else {
+        const bonusNote = state.discount > 0 ? " (бонус −500 ₽ применён)" : "";
+        summaryEl.textContent = "Выбрано: " + state.names.length + " • ~" + state.mins + " мин" + bonusNote;
+      }
+
+      document.getElementById("totalPrice").textContent = state.finalSum.toLocaleString("ru-RU") + " ₽";
+    }
+
+    // 4. Автоформатирование номера телефона (999) 000-00-00
+    const phoneInput = document.getElementById("clientPhone");
+    const phoneGroup = document.getElementById("phoneGroup");
+    const phoneError = document.getElementById("phoneError");
+    const nameInput = document.getElementById("clientName");
+    const nameError = document.getElementById("nameError");
+
+    function extractNationalDigits(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.length === 11 && (digits[0] === "7" || digits[0] === "8")) {
+        digits = digits.slice(1);
+      }
+      return digits.slice(0, 10);
+    }
+
+    function formatRussianPhone(digits) {
+      if (!digits) return "";
+      let res = "(" + digits.slice(0, 3);
+      if (digits.length >= 3) res += ") ";
+      if (digits.length > 3) res += digits.slice(3, 6);
+      if (digits.length > 6) res += "-" + digits.slice(6, 8);
+      if (digits.length > 8) res += "-" + digits.slice(8, 10);
+      return res;
+    }
+
+    phoneInput.addEventListener("input", function () {
+      const digits = extractNationalDigits(this.value);
+      this.value = formatRussianPhone(digits);
+      if (digits.length === 10) {
+        phoneGroup.classList.remove("has-error");
+        phoneError.classList.remove("visible");
+      }
+    });
+
+    phoneInput.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace") {
+        const val = this.value;
+        const pos = this.selectionStart;
+        if (pos === val.length && /[^0-9]/.test(val.slice(-1))) {
+          e.preventDefault();
+          const digits = extractNationalDigits(val).slice(0, -1);
+          this.value = formatRussianPhone(digits);
+        }
+      }
+    });
+
+    nameInput.addEventListener("input", function () {
+      if (this.value.trim().length > 0) {
+        nameError.classList.remove("visible");
+      }
+    });
+
+    // 5. Встроенная онлайн-запись
+    const modal = document.getElementById("bookingModal");
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingSuccess = document.getElementById("bookingSuccess");
+
+    function openBookingModal() {
+      const state = getOrderState();
+      const previewEl = document.getElementById("modalOrderPreview");
+
+      if (state.names.length > 0) {
+        previewEl.innerHTML =
+          "<strong>Выбранные услуги:</strong> " + state.names.join(", ") +
+          "<br><strong>Итого к оплате:</strong> " + state.finalSum.toLocaleString("ru-RU") + " ₽ (~" + state.mins + " мин)";
+      } else {
+        previewEl.textContent = "Услуги не выбраны — администратор подберёт мастера и удобное время";
+      }
+
+      phoneGroup.classList.remove("has-error");
+      phoneError.classList.remove("visible");
+      nameError.classList.remove("visible");
+      bookingForm.style.display = "block";
+      bookingSuccess.style.display = "none";
+      modal.classList.add("open");
+    }
+
+    function closeBookingModal() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelectorAll(".open-booking").forEach(function (btn) {
+      btn.addEventListener("click", openBookingModal);
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
+    document.getElementById("doneModalBtn").addEventListener("click", closeBookingModal);
+
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const digits = extractNationalDigits(phoneInput.value);
+      let hasError = false;
+
+      if (!name) {
+        nameError.classList.add("visible");
+        hasError = true;
+      }
+
+      if (digits.length < 10) {
+        phoneGroup.classList.add("has-error");
+        phoneError.classList.add("visible");
+        if (!hasError) phoneInput.focus();
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const fullPhone = "+7 " + formatRussianPhone(digits);
+      const day = document.getElementById("visitDate").value;
+      const time = document.getElementById("visitTime").value;
+
+      document.getElementById("successDetails").textContent =
+        name + ", мы получили вашу заявку (" + day + ", " + time + "). Администратор свяжется по номеру " + fullPhone + " для подтверждения.";
+
+      bookingForm.style.display = "none";
+      bookingSuccess.style.display = "block";
+    });
+
+    document.getElementById("firstVisitCheck").addEventListener("change", updateTotal);
+
+    initLinks();
+    initTexts();
+    renderTabs();
+    renderServices();
+    updateTotal();
+  </script>
+</body>
+</html>
